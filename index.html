@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4d9a8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -170,7 +170,7 @@ body.ready #music{opacity:1}
       <form class="rf" id="rf" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="rsvp"><p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
         <input name="name" placeholder="your name" required aria-label="Your name">
-        <input name="phone" placeholder="phone or whatsapp" required aria-label="Phone or WhatsApp">
+        <input type="tel" name="phone" inputmode="tel" autocomplete="tel" pattern="[+0-9() .-]{7,20}" title="Enter a valid phone or WhatsApp number" placeholder="phone or whatsapp" required aria-label="Phone or WhatsApp">
         <div class="ch"><label><input type="radio" name="attendance" value="accepts" checked>joyfully accept</label><label><input type="radio" name="attendance" value="declines">regretfully decline</label></div>
         <select name="guests" aria-label="Guests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option></select>
         <button><span class="lk" style="margin-top:4px">send with love</span></button>
@@ -185,7 +185,7 @@ body.ready #music{opacity:1}
   <div class="cue" data-e0="-1" data-e1=".18"><div class="lab">scroll to enter</div><i></i></div>
   <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="3.0" data-e1="3.95"><span class="w scrim"></span><div class="lab">on the auspicious day of</div><svg class="orn orng"><use href="#orn2"/></svg><div class="big disp" style="margin-top:12px">Sunday, 20 December</div><div class="lab" style="margin-top:12px">two thousand twenty six · eleven in the morning</div><a class="lk lkl" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Manisha%20%26%20Mallinath%20Engagement&dates=20261220T053000Z/20261220T093000Z&location=Ibha%20Grove">add to calendar</a></div>
   <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="4.0" data-e1="4.9"><span class="w scrim"></span><div class="lab">at the grounds of</div><svg class="orn orng"><use href="#orn2"/></svg><div class="big scr" style="margin-top:6px">Ibha Grove</div><a class="lk lkl" target="_blank" rel="noopener" href="https://maps.app.goo.gl/YG2g3eToHYqmhkzb6?g_st=ic">open in maps</a></div>
-  <div class="ln lt" style="top:auto;bottom:calc(9vh + env(safe-area-inset-bottom))" data-e0="4.95" data-e1="5.8"><span class="w scrim"></span><div class="lab">counting the days</div><svg class="orn orng"><use href="#orn2"/></svg><div class="cd"><span class="w"><b id="dd">--</b><i>days</i></span><span class="w"><b id="hh">--</b><i>hrs</i></span><span class="w"><b id="mm">--</b><i>min</i></span><span class="w"><b id="sc">--</b><i>sec</i></span></div></div>
+  <div class="ln lt" style="top:auto;bottom:calc(9vh + env(safe-area-inset-bottom))" data-e0="4.95" data-e1="5.8"><span class="w scrim"></span><div class="lab">counting the days</div><svg class="orn orng"><use href="#orn2"/></svg><div class="cd" id="countdown"><span class="w"><b id="dd">--</b><i>days</i></span><span class="w"><b id="hh">--</b><i>hrs</i></span><span class="w"><b id="mm">--</b><i>min</i></span><span class="w"><b id="sc">--</b><i>sec</i></span></div><div id="countdownDone" class="lab" hidden style="margin-top:18px">today, we celebrate love</div></div>
 </div></section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -196,12 +196,7 @@ body.ready #music{opacity:1}
 <script src="lenis.min.js"></script>
 <script>
 const V=document.body.dataset.v;
-/* lock pinch / double-tap / ctrl+wheel zoom: the stage is sized to the screen */
-['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
-document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-let lastTouch=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouch<300&&!e.target.closest('input,select,textarea,button,a'))e.preventDefault();lastTouch=n},{passive:false});
-addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','=','-','0'].includes(e.key))e.preventDefault()});
+/* Keep browser zoom and native accessibility gestures available. */
 let lenis=null;try{lenis=new Lenis({lerp:.11,wheelMultiplier:1.8,touchMultiplier:2.6,smoothWheel:true,syncTouch:true,syncTouchLerp:.1,touchInertiaExponent:1.4})}catch(e){}
 if(lenis)lenis.stop();
 const ss=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},eo=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)};
@@ -327,18 +322,43 @@ let zp=0,zt=0;const prog=el=>Math.min(1,Math.max(0,(scrollY-el.offsetTop)/(el.of
 
 /* music */
 const aud=new Audio('engagement-song-40s.mp3'),mt=document.getElementById('mt');
-aud.preload='auto';aud.loop=false;
-aud.addEventListener('timeupdate',()=>{if(aud.currentTime>=40){aud.pause();aud.currentTime=40;}});
+aud.preload='auto';aud.loop=false;aud.volume=0;
+let audioFade=null;
+function fadeAudio(target,after){
+  if(audioFade)cancelAnimationFrame(audioFade);
+  const from=aud.volume,start=performance.now(),duration=target>from?700:350;
+  const step=now=>{
+    const p=Math.min(1,(now-start)/duration);
+    aud.volume=from+(target-from)*p;
+    if(p<1)audioFade=requestAnimationFrame(step);
+    else{audioFade=null;if(after)after();}
+  };
+  audioFade=requestAnimationFrame(step);
+}
+aud.addEventListener('timeupdate',()=>{if(aud.currentTime>=40){fadeAudio(0,()=>{aud.pause();aud.currentTime=40;});}});
 const setBtn=()=>{mt.textContent=aud.paused?'♪ play':'♪ pause'};
 aud.addEventListener('play',setBtn);aud.addEventListener('pause',setBtn);
-function startMusic(){if(aud.currentTime>=40)aud.currentTime=0;return aud.play().catch(()=>{});}
-mt.onclick=e=>{e.stopPropagation();aud.paused?startMusic():aud.pause()};
+function startMusic(){
+  if(aud.currentTime>=40)aud.currentTime=0;
+  aud.volume=0;
+  return aud.play().then(()=>fadeAudio(.68)).catch(()=>{setBtn();});
+}
+function pauseMusic(){fadeAudio(0,()=>aud.pause());}
+mt.onclick=e=>{e.stopPropagation();aud.paused?startMusic():pauseMusic()};
 setBtn();
 
 /* countdown */
 const target=new Date('2026-12-20T11:00:00+05:30').getTime();
-function tick(){let x=Math.max(0,Math.floor((target-Date.now())/1000));const d=Math.floor(x/86400);x%=86400;const h=Math.floor(x/3600);x%=3600;const m=Math.floor(x/60);x%=60;
-  const P2=v=>String(v).padStart(2,'0');dd.textContent=d;hh.textContent=P2(h);mm.textContent=P2(m);sc.textContent=P2(x)}
+function tick(){
+  const remaining=target-Date.now();
+  if(remaining<=0){
+    document.getElementById('countdown').hidden=true;
+    document.getElementById('countdownDone').hidden=false;
+    return;
+  }
+  let x=Math.floor(remaining/1000);const d=Math.floor(x/86400);x%=86400;const h=Math.floor(x/3600);x%=3600;const m=Math.floor(x/60);x%=60;
+  const P2=v=>String(v).padStart(2,'0');dd.textContent=d;hh.textContent=P2(h);mm.textContent=P2(m);sc.textContent=P2(x);
+}
 tick();setInterval(tick,1000);
 
 /* RSVP (Netlify Forms once deployed) */
