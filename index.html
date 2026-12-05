@@ -70,6 +70,8 @@ html.lenis,html.lenis body{height:auto}
 .lk{font-family:var(--caps);font-weight:600;letter-spacing:.2em}
 #music button,#music label{font-family:var(--caps);font-weight:600;letter-spacing:.16em}
 </style>
+
+
 </head>
 <body data-v="gold">
 
@@ -181,13 +183,14 @@ body.ready #music{opacity:1}
 
   <div class="ln" id="ttl" style="top:24vh" data-e0="-1" data-e1=".45"><div class="lab">with the blessings of our elders</div><div class="big disp itl" style="margin-top:12px">you are cordially invited</div></div>
   <div class="cue" data-e0="-1" data-e1=".18"><div class="lab">scroll to enter</div><i></i></div>
-  <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="3.0" data-e1="3.95"><span class="w scrim"></span><div class="lab">on the auspicious day of</div><div class="big disp" style="margin-top:12px">Sunday, 20 December</div><div class="lab" style="margin-top:12px">two thousand twenty six · eleven in the morning</div><a class="lk lkl" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Manisha%20%26%20Mallinath%20Engagement&dates=20261220T053000Z/20261220T093000Z&location=Ibha%20Grove">add to calendar</a></div>
-  <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="4.0" data-e1="4.9"><span class="w scrim"></span><div class="lab">at the grounds of</div><div class="big scr" style="margin-top:6px">Ibha Grove</div><a class="lk lkl" target="_blank" rel="noopener" href="https://maps.app.goo.gl/YG2g3eToHYqmhkzb6?g_st=ic">open in maps</a></div>
-  <div class="ln lt" style="top:auto;bottom:calc(9vh + env(safe-area-inset-bottom))" data-e0="4.95" data-e1="5.8"><span class="w scrim"></span><div class="lab">counting the days</div><div class="cd"><span class="w"><b id="dd">--</b><i>days</i></span><span class="w"><b id="hh">--</b><i>hrs</i></span><span class="w"><b id="mm">--</b><i>min</i></span><span class="w"><b id="sc">--</b><i>sec</i></span></div></div>
+  <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="3.0" data-e1="3.95"><span class="w scrim"></span><div class="lab">on the auspicious day of</div><svg class="orn orng"><use href="#orn2"/></svg><div class="big disp" style="margin-top:12px">Sunday, 20 December</div><div class="lab" style="margin-top:12px">two thousand twenty six · eleven in the morning</div><a class="lk lkl" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Manisha%20%26%20Mallinath%20Engagement&dates=20261220T053000Z/20261220T093000Z&location=Ibha%20Grove">add to calendar</a></div>
+  <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="4.0" data-e1="4.9"><span class="w scrim"></span><div class="lab">at the grounds of</div><svg class="orn orng"><use href="#orn2"/></svg><div class="big scr" style="margin-top:6px">Ibha Grove</div><a class="lk lkl" target="_blank" rel="noopener" href="https://maps.app.goo.gl/YG2g3eToHYqmhkzb6?g_st=ic">open in maps</a></div>
+  <div class="ln lt" style="top:auto;bottom:calc(9vh + env(safe-area-inset-bottom))" data-e0="4.95" data-e1="5.8"><span class="w scrim"></span><div class="lab">counting the days</div><svg class="orn orng"><use href="#orn2"/></svg><div class="cd"><span class="w"><b id="dd">--</b><i>days</i></span><span class="w"><b id="hh">--</b><i>hrs</i></span><span class="w"><b id="mm">--</b><i>min</i></span><span class="w"><b id="sc">--</b><i>sec</i></span></div></div>
 </div></section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="orn" viewBox="0 0 118 16"><path d="M0 8h44M74 8h44" stroke="#a67c3d" stroke-width=".8"/><circle cx="47" cy="8" r="1.3" fill="#a67c3d"/><circle cx="71" cy="8" r="1.3" fill="#a67c3d"/><path d="M59 1c3 3 4 6 0 10-4-4-3-7 0-10zM59 11c-3-2-7-4-10-3 2 3 5 4 10 3zM59 11c3-2 7-4 10-3-2 3-5 4-10 3z" fill="#a67c3d"/></symbol>
+<symbol id="orn2" viewBox="0 0 150 20"><path d="M0 10h56M94 10h56" stroke="#e9c27a" stroke-width="1"/><circle cx="60" cy="10" r="1.6" fill="#e9c27a"/><circle cx="90" cy="10" r="1.6" fill="#e9c27a"/><path d="M75 1c4 4 5 8 0 13-5-5-4-9 0-13zM75 14c-4-3-9-5-13-4 3 4 7 5 13 4zM75 14c4-3 9-5 13-4-3 4-7 5-13 4z" fill="#e9c27a"/><circle cx="75" cy="18" r="1.2" fill="#c0392b"/></symbol>
 </defs></svg>
 
 <script src="lenis.min.js"></script>
@@ -275,7 +278,7 @@ function split(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);co
   nodes.forEach(nd=>{if(!nd.textContent.trim()||nd.parentElement.closest('option,select'))return;const f=document.createDocumentFragment();nd.textContent.split(/(\s+)/).forEach(part=>{
     if(/^\s+$/.test(part)||!part)f.appendChild(document.createTextNode(part));else{const s=document.createElement('span');s.className='w';s.textContent=part;f.appendChild(s)}});nd.replaceWith(f)})}
 document.querySelectorAll('.ln,.cue,.pg').forEach(el=>el.querySelectorAll('.lab,.big,.scr,.disp,.itl,.t,.month,.amp,.cdv span').forEach(split));
-const LN=[...document.querySelectorAll('.ln,.cue')].map(el=>({el,a:+el.dataset.e0,b:+el.dataset.e1,w:[...el.querySelectorAll('.w,.lk,.cue i')]}));
+const LN=[...document.querySelectorAll('.ln,.cue')].map(el=>({el,a:+el.dataset.e0,b:+el.dataset.e1,w:[...el.querySelectorAll('.w,.orn,.lk,.cue i')]}));
 const PG=[...document.querySelectorAll('.pg')].map(el=>({el,a:+el.dataset.a,b:+el.dataset.b,w:[...el.querySelectorAll('.w,.orn,.lk,.cdv b,.rf input,.rf select,.rf .ch,.rf button')]}));
 function reveal(list,x,intro){list.forEach(l=>{const pre=l.a<0;
   l.w.forEach((s,i)=>{let o;
@@ -343,5 +346,33 @@ document.getElementById('rf').addEventListener('submit',async ev=>{ev.preventDef
   try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})}catch(err){}
   f.style.display='none';document.getElementById('thanks').style.display='block'});
 </script>
+<style>
+/* temple palette: gold-leaf lettering lit by lamps, deep sanctum shadow behind it, kumkum accents. No white fog. */
+:root{--leaf:linear-gradient(172deg,#fffbe8 0%,#ffe9a3 18%,#f6c94f 34%,#c8901c 50%,#8c5a0e 58%,#e9b53c 70%,#fff0b0 84%,#d9a12a 100%)}
+.ln.lt .big .w,.ln.lt .lab .w,.cd b,.cd i,#door .n,#door .amp,#door .lab{background:var(--leaf);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
+.ln.lt .big,.ln.lt .lab,.cd,#door .in{filter:drop-shadow(0 1px 0 rgba(60,20,0,.95)) drop-shadow(0 2px 2px rgba(20,6,0,.85)) drop-shadow(0 6px 18px rgba(10,3,0,.7))}
+.ln.lt .lab{letter-spacing:.3em}
+.scrim{left:-40px;right:-40px;top:-55%;bottom:-55%;background:radial-gradient(ellipse 72% 58% at 50% 50%,rgba(20,7,0,.82),rgba(20,7,0,.5) 48%,rgba(20,7,0,.18) 70%,transparent 82%)}
+.ln .lk.lkl{color:#f3d79a;border-bottom-color:rgba(243,215,154,.6);text-shadow:0 1px 2px rgba(20,6,0,.9),0 2px 10px rgba(20,6,0,.8)}
+.orng{display:block;width:150px;height:20px;margin:10px auto 4px;filter:drop-shadow(0 1px 2px rgba(20,6,0,.9))}
+/* names in the sanctum doorway: lamp-lit gold on deep shadow */
+#door .glow{inset:-30% -50%;background:radial-gradient(ellipse 50% 47% at 50% 50%,rgba(26,9,1,.8),rgba(26,9,1,.55) 46%,rgba(26,9,1,.2) 68%,transparent 80%)}
+#door .lab{font-weight:600}
+/* sky title in temple maroon */
+#ttl .lab{color:#7a1c1c}
+#ttl .big{color:#4a1210}
+.cue .lab{color:#f3d79a}
+
+/* rich gold: brighter metallic bands, thicker strokes on the script, a warm lamp halo */
+#door .n,.ln.lt .big.scr .w,.pg .h.scr .w{-webkit-text-stroke:.9px #e7b443;paint-order:stroke fill}
+#door .n{font-size:46px}
+#door .amp{-webkit-text-stroke:.6px #e7b443;font-size:30px}
+.ln.lt .big .w,.cd b{-webkit-text-stroke:.5px #d9a33a}
+#door .lab,.ln.lt .lab .w{-webkit-text-stroke:.25px #e0ae48}
+#door .lab{font-size:6.2px}
+.ln.lt .big,.cd,#door .in{filter:drop-shadow(0 1px 0 rgba(70,30,0,1)) drop-shadow(0 0 10px rgba(255,186,70,.45)) drop-shadow(0 4px 16px rgba(10,3,0,.75))}
+.ln.lt .lab{filter:drop-shadow(0 1px 0 rgba(70,30,0,1)) drop-shadow(0 2px 6px rgba(10,3,0,.85))}
+#door .glow{background:radial-gradient(ellipse 50% 47% at 50% 50%,rgba(22,7,0,.86),rgba(22,7,0,.62) 46%,rgba(22,7,0,.22) 68%,transparent 80%)}
+</style>
 </body>
 </html>
