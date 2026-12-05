@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f4d9a8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Manisha &amp; Mallinath · Engagement · Golden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500;0,600;1,600&display=swap">
 <style>
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
 @font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-300-italic.woff2) format('woff2');font-weight:300;font-style:italic;font-display:swap}
@@ -20,7 +22,7 @@
 /* Plan: full-screen, one continuous scroll. Sky → gopuram → names glowing in the doorway → hall → corridor → straight into the garlanded mandapam doorway, whose opening turns to hand-made paper where the details open as pages (invitation · muhurtham · countdown · venue · RSVP). One type voice: Cormorant light display, tracked small caps, italic lines, one script ampersand. No boxes. */
 :root{--ink:#3b2a22;--soft:#7a5f50;--gold:#a67c3d;--rose:#9a3c4c;--paper:#f8f1e4;--serif:'Cormorant Garamond',Georgia,serif}
 *{box-sizing:border-box;margin:0}
-html{background:#f4e6cc}
+html{background:#f4e6cc;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:#f4e6cc;color:var(--ink);font-family:var(--serif);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 html.lenis,html.lenis body{height:auto}
 .w{display:inline-block;will-change:opacity,transform}
@@ -30,25 +32,59 @@ html.lenis,html.lenis body{height:auto}
 .amp{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<style>
+/* v6 type: engraved Cinzel labels · Pinyon Script names · Cormorant semibold lines · Bodoni numerals. Heavier weights, darker ink, stronger halos so every line reads on the render. */
+:root{--ink:#2a1a12;--soft:#5b4335;--gold:#8a6324;--script:'Pinyon Script',cursive;--caps:'Cinzel',serif;--num:'Bodoni Moda',serif}
+.lab{font-family:var(--caps);font-weight:600;font-size:11.5px;letter-spacing:.26em}
+.disp{font-weight:600;letter-spacing:0}
+.itl{font-weight:500}
+.scr{font-family:var(--script);font-weight:400;letter-spacing:0;line-height:1.05}
+#loader .m{font-family:var(--script);font-size:64px;color:var(--ink)}
+#loader .lab{font-size:10px}
+#open{margin-top:22px;opacity:0;pointer-events:none;font-family:var(--caps);font-weight:600;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);background:none;border:0;border-bottom:1px solid rgba(154,60,76,.5);padding:6px 2px;cursor:pointer;transition:opacity .9s;animation:breathe 2.4s ease-in-out infinite}
+#loader.can #open{opacity:1;pointer-events:auto}#loader.can{cursor:pointer}
+@keyframes breathe{50%{opacity:.6}}
+/* lines on the scene */
+.ln .lab{color:#3e2618;text-shadow:0 0 16px rgba(255,248,235,1),0 0 6px rgba(255,248,235,1),0 0 2px rgba(255,248,235,1)}
+.ln .big{font-weight:600;font-size:clamp(36px,10vw,58px);color:#2a1a12;text-shadow:0 0 26px rgba(255,248,235,1),0 0 10px rgba(255,248,235,.95),0 0 3px rgba(255,248,235,.9)}
+#ttl .big{font-weight:600;font-style:italic}
+.ln.lt .lab{color:#fff4dc;text-shadow:0 1px 3px rgba(20,6,0,.9),0 2px 14px rgba(20,6,0,.8)}
+.ln.lt .big{color:#fffaf0;text-shadow:0 2px 4px rgba(20,6,0,.85),0 4px 26px rgba(20,6,0,.8)}
+.ln.lt .big.scr{font-size:clamp(52px,14vw,80px)}
+.scrim{background:radial-gradient(ellipse 52% 52% at 50% 50%,rgba(22,8,0,.66),rgba(22,8,0,.32) 55%,transparent 76%)}
+.cd b{font-family:var(--num);font-weight:500;font-size:46px}
+.cd i{font-style:italic;font-weight:500;font-size:16px}
+.ln .lk.lkl{font-family:var(--caps);font-weight:600;letter-spacing:.24em}
+/* names in the doorway */
+#door .lab{font-family:var(--caps);font-size:5.6px;letter-spacing:.22em;color:#3e2618;font-weight:600}
+#door .n{font-family:var(--script);font-weight:400;font-size:44px;color:#24140c;line-height:1}
+#door .amp{font-size:26px;color:#8a6324}
+/* paper */
+.pg .lab{color:var(--gold)}
+.pg .h{font-family:var(--script);font-weight:400;font-size:76px;line-height:1;color:var(--ink)}
+.pg .t{font-weight:500;font-size:20px;color:var(--soft)}
+.rf input,.rf select{font-weight:500;color:var(--ink);border-bottom-color:rgba(42,26,18,.4)}
+.rf input::placeholder{color:#7d6656}
+.rf .ch{font-weight:500}
+.lk{font-family:var(--caps);font-weight:600;letter-spacing:.2em}
+#music button,#music label{font-family:var(--caps);font-weight:600;letter-spacing:.16em}
+</style>
 </head>
 <body data-v="gold">
 
 <style>
 #loader{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 42%,#fffaf0,#f6e6c4 60%,#ecd09a);transition:opacity 1.1s ease}
 #loader.gone{opacity:0;pointer-events:none}
-#open{margin-top:22px;opacity:0;pointer-events:none;font-family:var(--serif);font-weight:500;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--rose);background:none;border:0;border-bottom:1px solid rgba(154,60,76,.45);padding:6px 2px;cursor:pointer;transition:opacity .9s;animation:breathe 2.4s ease-in-out infinite}
-#loader.can #open{opacity:1;pointer-events:auto}
-#loader.can{cursor:pointer}
-@keyframes breathe{50%{letter-spacing:.38em}}
 #loader .m{font-size:52px;color:var(--ink)}
 #loader .m .amp{font-size:58px;padding:0 .08em}
 #loader .bar{width:110px;height:1px;background:rgba(166,124,61,.25);overflow:hidden}
 #loader .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,transparent,#a67c3d,transparent);transition:width .4s}
 </style>
-<div id="loader"><div class="m disp">M<span class="amp">&amp;</span>M</div><div class="bar"><i id="lb"></i></div><div class="lab" style="color:var(--soft)">an invitation</div><button id="open" type="button" aria-label="Open the invitation">tap to open</button></div>
+<div id="loader"><div class="m">M<span class="amp">&amp;</span>M</div><div class="bar"><i id="lb"></i></div><div class="lab" style="color:var(--soft)">an invitation</div><button id="open" type="button" aria-label="Open the invitation">tap to open</button></div>
 
 <style>
-#zoom{position:relative;height:1160vh}
+#zoom{position:relative;height:780vh}
 .stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
 #zc,#pc{position:absolute;inset:0;width:100%;height:100%;display:block}
 #pc{pointer-events:none;z-index:4}
@@ -73,7 +109,7 @@ html.lenis,html.lenis body{height:auto}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 /* names that live in the doorway light */
 #door{position:absolute;left:0;top:0;width:170px;height:290px;transform-origin:0 0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;z-index:3}
-#door .glow{position:absolute;inset:-35% -55%;background:radial-gradient(ellipse 46% 44% at 50% 50%,rgba(255,250,236,.95),rgba(255,238,200,.7) 42%,rgba(255,220,160,.22) 66%,transparent 76%)}
+#door .glow{position:absolute;inset:-35% -55%;background:radial-gradient(ellipse 46% 44% at 50% 50%,rgba(255,251,240,1),rgba(255,240,205,.85) 45%,rgba(255,220,160,.22) 66%,transparent 76%)}
 #door .in{position:relative}
 #door .lab{font-size:5.4px;letter-spacing:.3em;color:#6a4a36}
 #door .n{font-size:34px;color:#2f211a;margin-top:6px}
@@ -113,13 +149,13 @@ body.ready #music{opacity:1}
 #music button,#music label{font-family:var(--serif);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff7ea;background:rgba(40,20,10,.3);border:1px solid rgba(255,240,210,.45);border-radius:30px;padding:8px 12px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 </style>
 
-<div id="music"><button id="mt" type="button" aria-label="Pause background music">Pause</button></div>
+<div id="music"><button id="mt">♪ play</button></div>
 
 <section id="zoom"><div class="stage">
   <canvas id="zc"></canvas>
   <div id="door" aria-label="Manisha and Mallinath are getting engaged"><div class="glow"></div><div class="in">
     <div class="lab">together with their families</div>
-    <div class="n disp">Manisha</div><span class="amp">&amp;</span><div class="n disp">Mallinath</div>
+    <div class="n scr">Manisha</div><span class="amp">&amp;</span><div class="n scr">Mallinath</div>
     <div class="lab" style="margin-top:8px">are getting engaged</div>
   </div></div>
   <img class="br l" src="branch.webp" alt=""><img class="br r" src="branch.webp" alt="">
@@ -128,7 +164,7 @@ body.ready #music{opacity:1}
     <div class="pg" data-a=".885" data-b="9" id="rsvp">
       <div class="lab">kindly respond</div>
       <svg class="orn"><use href="#orn"/></svg>
-      <div class="h disp" style="font-size:52px">Join us</div><p class="t itl" style="margin-top:4px">Sunday, 20 December · Ibha Grove</p>
+      <div class="h scr">Join us</div><p class="t itl" style="margin-top:4px">Sunday, 20 December · Ibha Grove</p>
       <form class="rf" id="rf" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="rsvp"><p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
         <input name="name" placeholder="your name" required aria-label="Your name">
@@ -146,7 +182,7 @@ body.ready #music{opacity:1}
   <div class="ln" id="ttl" style="top:24vh" data-e0="-1" data-e1=".45"><div class="lab">with the blessings of our elders</div><div class="big disp itl" style="margin-top:12px">you are cordially invited</div></div>
   <div class="cue" data-e0="-1" data-e1=".18"><div class="lab">scroll to enter</div><i></i></div>
   <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="3.0" data-e1="3.95"><span class="w scrim"></span><div class="lab">on the auspicious day of</div><div class="big disp" style="margin-top:12px">Sunday, 20 December</div><div class="lab" style="margin-top:12px">two thousand twenty six · eleven in the morning</div><a class="lk lkl" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Manisha%20%26%20Mallinath%20Engagement&dates=20261220T053000Z/20261220T093000Z&location=Ibha%20Grove">add to calendar</a></div>
-  <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="4.0" data-e1="4.9"><span class="w scrim"></span><div class="lab">at the grounds of</div><div class="big disp" style="margin-top:12px">Ibha Grove</div><a class="lk lkl" target="_blank" rel="noopener" href="https://maps.app.goo.gl/YG2g3eToHYqmhkzb6?g_st=ic">open in maps</a></div>
+  <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="4.0" data-e1="4.9"><span class="w scrim"></span><div class="lab">at the grounds of</div><div class="big scr" style="margin-top:6px">Ibha Grove</div><a class="lk lkl" target="_blank" rel="noopener" href="https://maps.app.goo.gl/YG2g3eToHYqmhkzb6?g_st=ic">open in maps</a></div>
   <div class="ln lt" style="top:auto;bottom:calc(9vh + env(safe-area-inset-bottom))" data-e0="4.95" data-e1="5.8"><span class="w scrim"></span><div class="lab">counting the days</div><div class="cd"><span class="w"><b id="dd">--</b><i>days</i></span><span class="w"><b id="hh">--</b><i>hrs</i></span><span class="w"><b id="mm">--</b><i>min</i></span><span class="w"><b id="sc">--</b><i>sec</i></span></div></div>
 </div></section>
 
@@ -157,7 +193,13 @@ body.ready #music{opacity:1}
 <script src="lenis.min.js"></script>
 <script>
 const V=document.body.dataset.v;
-let lenis=null;try{lenis=new Lenis({lerp:.11,wheelMultiplier:1.3,touchMultiplier:1.8,smoothWheel:true,syncTouch:true,syncTouchLerp:.1,touchInertiaExponent:1.4})}catch(e){}
+/* lock pinch / double-tap / ctrl+wheel zoom: the stage is sized to the screen */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+let lastTouch=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouch<300&&!e.target.closest('input,select,textarea,button,a'))e.preventDefault();lastTouch=n},{passive:false});
+addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','=','-','0'].includes(e.key))e.preventDefault()});
+let lenis=null;try{lenis=new Lenis({lerp:.11,wheelMultiplier:1.8,touchMultiplier:2.6,smoothWheel:true,syncTouch:true,syncTouchLerp:.1,touchInertiaExponent:1.4})}catch(e){}
 if(lenis)lenis.stop();
 const ss=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)},eo=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)};
 
@@ -181,8 +223,7 @@ IMG.forEach((s,k)=>{const im=new Image();im.onload=()=>{FE[k]=k>1?feather(im,.05
 {const im=new Image();im.onload=()=>{blurBg=im;got()};im.onerror=got;im.src=V+'/DSB.jpg'}
 const t0=performance.now();let introT=-1;
 function ready(){setTimeout(()=>{const L=document.getElementById('loader');L.classList.add('can');
-  // the tap that opens the card is the gesture browsers require for sound
-  const open=()=>{L.removeEventListener('click',open);if(window.startMusic)startMusic();
+  const open=()=>{L.removeEventListener('click',open);startMusic();
     L.classList.add('gone');document.body.classList.add('ready');introT=performance.now();if(lenis)lenis.start();
     setTimeout(()=>L.remove(),1300)};
   L.addEventListener('click',open)},Math.max(0,1000-(performance.now()-t0)))}
@@ -233,17 +274,17 @@ function petals(dt,t,want,bk,shield){while(P.length<want)spawn(false,bk>.3&&Math
 function split(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
   nodes.forEach(nd=>{if(!nd.textContent.trim()||nd.parentElement.closest('option,select'))return;const f=document.createDocumentFragment();nd.textContent.split(/(\s+)/).forEach(part=>{
     if(/^\s+$/.test(part)||!part)f.appendChild(document.createTextNode(part));else{const s=document.createElement('span');s.className='w';s.textContent=part;f.appendChild(s)}});nd.replaceWith(f)})}
-document.querySelectorAll('.ln,.cue,.pg').forEach(el=>el.querySelectorAll('.lab,.big,.disp,.itl,.t,.month,.amp,.cdv span').forEach(split));
+document.querySelectorAll('.ln,.cue,.pg').forEach(el=>el.querySelectorAll('.lab,.big,.scr,.disp,.itl,.t,.month,.amp,.cdv span').forEach(split));
 const LN=[...document.querySelectorAll('.ln,.cue')].map(el=>({el,a:+el.dataset.e0,b:+el.dataset.e1,w:[...el.querySelectorAll('.w,.lk,.cue i')]}));
 const PG=[...document.querySelectorAll('.pg')].map(el=>({el,a:+el.dataset.a,b:+el.dataset.b,w:[...el.querySelectorAll('.w,.orn,.lk,.cdv b,.rf input,.rf select,.rf .ch,.rf button')]}));
 function reveal(list,x,intro){list.forEach(l=>{const pre=l.a<0;
   l.w.forEach((s,i)=>{let o;
     if(pre)o=Math.min(ss((intro-.25-i*.07)/.7),ss((l.b-x)/.12));
     else o=Math.min(ss((x-l.a-i*.018)/.16),ss((l.b-x)/.12));
-    s.style.opacity=o;s.style.transform=`translateY(${(1-eo(o))*14}px)`;if(s.tagName==='A')s.style.pointerEvents=o>.6?'auto':'none';s.style.filter=o<.995?`blur(${(1-o)*5}px)`:'none'})})}
+    s.style.opacity=o;s.style.transform=`translateY(${(1-eo(o))*14}px)`;const pe=s.parentElement;if(pe&&pe.classList.contains('scr')){const c=(1-eo(o))*100;s.style.clipPath=c>.1?`inset(-20% ${c}% -20% -10%)`:'none';s.style.transform=`translateY(${(1-eo(o))*6}px)`}else if(pe&&pe.classList.contains('lab'))s.style.letterSpacing=`${(1-eo(o))*.22}em`;if(s.tagName==='A')s.style.pointerEvents=o>.6?'auto':'none';s.style.filter=o<.995?`blur(${(1-o)*5}px)`:'none'})})}
 function pages(p){PG.forEach(g=>{const on=p>g.a-.004&&p<g.b;g.el.classList.toggle('on',on);
   g.w.forEach((s,i)=>{const o=Math.min(ss((p-g.a-i/g.w.length*.03)/.012),ss((g.b-p)/.01));
-    s.style.opacity=o;s.style.transform=`translateY(${(1-eo(o))*12}px)`;s.style.filter=o<.995?`blur(${(1-o)*4}px)`:'none'})})}
+    s.style.opacity=o;s.style.transform=`translateY(${(1-eo(o))*12}px)`;const pe=s.parentElement;if(pe&&pe.classList.contains('scr')){const c=(1-eo(o))*100;s.style.clipPath=c>.1?`inset(-20% ${c}% -20% -10%)`:'none'}s.style.filter=o<.995?`blur(${(1-o)*4}px)`:'none'})})}
 
 /* frame */
 const DOOR=[AXIS,1752,170],BRL=document.querySelector('.br.l'),BRR=document.querySelector('.br.r');
@@ -281,21 +322,15 @@ let zp=0,zt=0;const prog=el=>Math.min(1,Math.max(0,(scrollY-el.offsetTop)/(el.of
   petals(dt,t,introT<0?0:f.want,f.bk,f.shield);reveal(LN,f.e,intro);pages(zp);
   requestAnimationFrame(loop)})(performance.now());
 
-/* fixed 40-second invitation soundtrack */
+/* music */
 const aud=new Audio('engagement-song-40s.mp3'),mt=document.getElementById('mt');
 aud.preload='auto';aud.loop=false;
 aud.addEventListener('timeupdate',()=>{if(aud.currentTime>=40){aud.pause();aud.currentTime=40;}});
-const setBtn=()=>{mt.textContent=aud.paused?'Play':'Pause';mt.setAttribute('aria-label',(aud.paused?'Play':'Pause')+' background music')};
+const setBtn=()=>{mt.textContent=aud.paused?'♪ play':'♪ pause'};
 aud.addEventListener('play',setBtn);aud.addEventListener('pause',setBtn);
-aud.addEventListener('error',()=>console.warn('song not found: engagement-song-40s.mp3'));
 function startMusic(){if(aud.currentTime>=40)aud.currentTime=0;return aud.play().catch(()=>{});}
 mt.onclick=e=>{e.stopPropagation();aud.paused?startMusic():aud.pause()};
-// Try immediately; if the browser blocks autoplay with sound, start on the first real gesture.
-// (iOS only counts touchend/click as a gesture, not touchstart or scroll.)
 setBtn();
-const EV=['pointerup','click','touchend','keydown'];
-const unlockMusic=e=>{if(e&&e.target===mt)return;if(aud.paused)startMusic();EV.forEach(t=>document.removeEventListener(t,unlockMusic,true))};
-EV.forEach(t=>document.addEventListener(t,unlockMusic,true));
 
 /* countdown */
 const target=new Date('2026-12-20T11:00:00+05:30').getTime();
