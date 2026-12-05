@@ -90,6 +90,9 @@ html.lenis-stopped{overflow:hidden}
 .ln.lt .lab{letter-spacing:.28em;font-size:11px}
 .ln.lt .big{margin-top:6px}
 .ln.lt .big .w{-webkit-text-stroke:.4px #d9a33a}
+.scr{font-family:var(--script);font-weight:400;line-height:1.1}
+.ln.lt .big.scr{font-size:clamp(52px,14vw,80px)}
+.ln.lt .big.scr .w{-webkit-text-stroke:.9px #e7b443;paint-order:stroke fill}
 .ln .when{margin-top:10px}
 .scrim{position:absolute;left:-40px;right:-40px;top:-55%;bottom:-55%;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 72% 58% at 50% 50%,rgba(20,7,0,.8),rgba(20,7,0,.48) 48%,rgba(20,7,0,.16) 70%,transparent 82%)}
@@ -106,14 +109,14 @@ html.lenis-stopped{overflow:hidden}
 .cue .lab{font-size:10px;color:#f3d79a;text-shadow:0 1px 2px rgba(20,6,0,.85),0 2px 10px rgba(30,10,0,.6)}
 .cue i{display:block;width:1px;height:40px;margin:10px auto 0;background:linear-gradient(#fff7ea,transparent);animation:drip 2.2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (min-aspect-ratio:1/1){#ttl{top:38vh!important;left:5vw;right:auto;width:min(30vw,420px);text-align:left;padding:0}#ttl .big{font-size:clamp(40px,3.6vw,60px)}}
+@media (min-aspect-ratio:4/5){.ln{max-width:min(100vw,68vh);margin:0 auto}.ln .big{font-size:clamp(34px,6vh,54px)}}
 
 /* ---------- names in the gopuram doorway ---------- */
 #door{position:absolute;left:0;top:0;width:170px;height:290px;transform-origin:0 0;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;z-index:3}
 #door .glow{position:absolute;inset:-30% -50%;background:radial-gradient(ellipse 50% 47% at 50% 50%,rgba(22,7,0,.82),rgba(22,7,0,.58) 46%,rgba(22,7,0,.2) 68%,transparent 80%)}
 #door .in{position:relative}
 #door .lab{font-size:6px;letter-spacing:.22em}
-#door .nm{display:block;font-size:38px;margin-top:6px;-webkit-text-stroke:.4px #e7b443}
+#door .nm{display:block;font-family:var(--script);font-style:normal;font-weight:400;font-size:46px;line-height:1.05;margin-top:4px;-webkit-text-stroke:.9px #e7b443;paint-order:stroke fill}
 #door .amp{display:block;font-size:26px;line-height:1;margin:4px 0 0}
 #door .lab.after{margin-top:9px}
 
@@ -125,7 +128,7 @@ html.lenis-stopped{overflow:hidden}
 .pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 22px;pointer-events:none;overflow:hidden}
 .pg.on{pointer-events:auto}
 .pg .lab{color:var(--gold)}
-.pg .h{font-size:50px;color:var(--ink)}
+.pg .h{font-family:var(--script);font-style:normal;font-weight:400;font-size:66px;color:var(--ink)}
 .pg .t{font-size:18px;line-height:1.45;color:var(--soft);margin-top:8px;max-width:290px}
 .pg .t a{color:inherit;text-decoration:underline;text-decoration-color:rgba(91,67,53,.4);text-underline-offset:3px}
 
@@ -205,7 +208,7 @@ body.ready #music{opacity:1}
   <div class="ln" id="ttl" style="top:24vh" data-e0="-1" data-e1=".45"><div class="lab">with the blessings of our elders</div><div class="big disp">you are cordially invited</div></div>
   <div class="cue" data-e0="-1" data-e1=".18" aria-hidden="true"><div class="lab">scroll to enter</div><i></i></div>
   <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="3.0" data-e1="3.95"><span class="w scrim"></span><div class="lab">on the auspicious day of</div><svg class="orn orng" aria-hidden="true"><use href="#orn2"/></svg><div class="big disp">Sunday, 20 December</div><div class="lab when">2026 · eleven o’clock in the morning</div><a class="lk lkl" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Manisha%20%26%20Mallinath%20%C2%B7%20Engagement&amp;dates=20261220T053000Z/20261220T093000Z&amp;ctz=Asia/Kolkata&amp;location=Ibha%20Grove&amp;details=Map%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FYG2g3eToHYqmhkzb6">add to calendar</a></div>
-  <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="4.0" data-e1="4.9"><span class="w scrim"></span><div class="lab">at the grounds of</div><svg class="orn orng" aria-hidden="true"><use href="#orn2"/></svg><div class="big nm">Ibha Grove</div><a class="lk lkl" target="_blank" rel="noopener" href="https://maps.app.goo.gl/YG2g3eToHYqmhkzb6?g_st=ic">open in maps</a></div>
+  <div class="ln lt" style="top:calc(9vh + env(safe-area-inset-top))" data-e0="4.0" data-e1="4.9"><span class="w scrim"></span><div class="lab">at the grounds of</div><svg class="orn orng" aria-hidden="true"><use href="#orn2"/></svg><div class="big scr">Ibha Grove</div><a class="lk lkl" target="_blank" rel="noopener" href="https://maps.app.goo.gl/YG2g3eToHYqmhkzb6?g_st=ic">open in maps</a></div>
   <div class="ln lt" style="top:auto;bottom:calc(9vh + env(safe-area-inset-bottom))" data-e0="4.95" data-e1="5.8"><span class="w scrim"></span><div class="lab">counting the days</div><svg class="orn orng" aria-hidden="true"><use href="#orn2"/></svg>
     <div class="cd" id="cdwrap" role="timer" aria-label="Time until the engagement"><span class="w"><b id="dd">--</b><i>days</i></span><span class="w"><b id="hh">--</b><i>hrs</i></span><span class="w"><b id="mm">--</b><i>min</i></span><span class="w"><b id="sc">--</b><i>sec</i></span></div>
     <div class="lab" id="cddone" hidden>the celebration has begun</div></div>
@@ -318,19 +321,29 @@ function pages(p){PG.forEach(g=>{const on=p>g.a-.004&&p<g.b;g.el.classList.toggl
   g.w.forEach((s,i)=>{const o=Math.min(ss((p-g.a-i/g.w.length*.03)/.012),ss((g.b-p)/.01));
     s.style.opacity=o;s.style.transform=`translateY(${(1-eo(o))*12}px)`;const pe=s.parentElement;if(pe&&pe.classList.contains('scr')){const c=(1-eo(o))*100;s.style.clipPath=c>.1?`inset(-20% ${c}% -20% -10%)`:'none'}s.style.filter=o<.995?`blur(${(1-o)*4}px)`:'none'})})}
 
+/* wide screens: fill the sides with a soft, slightly dimmed enlargement of the centre picture */
+const ext=document.createElement('canvas'),ex=ext.getContext('2d');
+function extendSides(colW){const W=zc.width,H=zc.height;if(colW>=W-2)return;
+  const c0=Math.max(0,(W-colW)/2);ext.width=36;ext.height=Math.max(8,Math.round(36*H/colW));
+  ex.imageSmoothingQuality='high';ex.drawImage(zc,c0,0,Math.min(colW,W),H,0,0,ext.width,ext.height);
+  zx.save();zx.globalCompositeOperation='destination-over';
+  zx.fillStyle='rgba(20,8,0,.22)';zx.fillRect(0,0,W,H);
+  const dh=W*H/colW;zx.imageSmoothingEnabled=true;zx.imageSmoothingQuality='high';zx.drawImage(ext,0,(H-dh)/2,W,dh);
+  zx.fillStyle='#f3dcae';zx.fillRect(0,0,W,H);zx.restore()}
+
 /* frame */
 const DOOR=[AXIS,1752,170],BRL=document.querySelector('.br.l'),BRR=document.querySelector('.br.r');
 function frame(p,dt,t){
   const e=Math.min(R.length-1,p/ZE*(R.length-1)),[vx,vy,vw,va]=cam(e);
-  const land=zc.width>zc.height,s=Math.max(zc.width/vw,zc.height/(vw*va));
-  zx.fillStyle='#f3dcae';zx.fillRect(0,0,zc.width,zc.height);
-  if(land&&blurBg){const bs=Math.max(zc.width/blurBg.naturalWidth,zc.height/blurBg.naturalHeight)*(1+e*.08),bw=blurBg.naturalWidth*bs,bh=blurBg.naturalHeight*bs;
-    zx.globalAlpha=Math.max(0,1-e/3);zx.drawImage(blurBg,(zc.width-bw)/2,(zc.height-bh)/2,bw,bh);zx.globalAlpha=1}
+    // portrait framing everywhere: on a wide screen the temple keeps its phone size and the sides are extended from the picture itself
+  const land=zc.width>zc.height*.8,s=land?zc.height/(vw*va):Math.max(zc.width/vw,zc.height/(vw*va));
+  if(land)zx.clearRect(0,0,zc.width,zc.height);else{zx.fillStyle='#f3dcae';zx.fillRect(0,0,zc.width,zc.height)}
   for(let k=0;k<IMG.length;k++){const src=FE[k];if(!src)continue;const [rx,ry,rw,ra]=R[k],rh=rw*ra;
     const x=(rx-rw/2-vx)*s+zc.width/2,y=(ry-rh/2-vy)*s+zc.height/2,w=rw*s,h=rh*s;
     if(x>zc.width||y>zc.height||x+w<0||y+h<0||w>zc.width*60)continue;zx.drawImage(src,x,y,w,h);
     if(k===4&&D3L){const al=ss((e-4)/.75);if(al>0){zx.globalAlpha=al;zx.drawImage(D3L,x,y,w,h);zx.globalAlpha=1}}}
   if(e<3.2)birds(vx,vy,s,dt,t);
+  if(land)extendSides(vw*s);
   const ds=s/RATIO;
   // names in the doorway: a soft wipe (mask), never a hard-edged box
   {const dw=DOOR[2],dh=dw*1.706,dx=(DOOR[0]-dw/2-vx)*ds+CW/2,dy=(DOOR[1]-dh/2-vy)*ds+CH/2;
