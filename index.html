@@ -277,19 +277,17 @@ let zp=0,zt=0;const prog=el=>Math.min(1,Math.max(0,(scrollY-el.offsetTop)/(el.of
 const aud=new Audio('engagement-song-40s.mp3'),mt=document.getElementById('mt');
 aud.preload='auto';aud.loop=false;
 aud.addEventListener('timeupdate',()=>{if(aud.currentTime>=40){aud.pause();aud.currentTime=40;}});
-mt.onclick=()=>aud.pause();
-function startMusic(){aud.play().catch(()=>{});}
-// Try immediately while the invitation loader is appearing. If the browser blocks
-// autoplay with sound, begin on the visitor's first interaction (e.g. their scroll).
-startMusic();
-const unlockMusic=()=>{if(aud.paused&&aud.currentTime<40)startMusic();
-  document.removeEventListener('pointerdown',unlockMusic,true);
-  document.removeEventListener('keydown',unlockMusic,true);
-  document.removeEventListener('touchstart',unlockMusic,true);
-};
-document.addEventListener('pointerdown',unlockMusic,true);
-document.addEventListener('keydown',unlockMusic,true);
-document.addEventListener('touchstart',unlockMusic,true);
+const setBtn=()=>{mt.textContent=aud.paused?'Play':'Pause';mt.setAttribute('aria-label',(aud.paused?'Play':'Pause')+' background music')};
+aud.addEventListener('play',setBtn);aud.addEventListener('pause',setBtn);
+aud.addEventListener('error',()=>console.warn('song not found: engagement-song-40s.mp3'));
+function startMusic(){if(aud.currentTime>=40)aud.currentTime=0;return aud.play().catch(()=>{});}
+mt.onclick=e=>{e.stopPropagation();aud.paused?startMusic():aud.pause()};
+// Try immediately; if the browser blocks autoplay with sound, start on the first real gesture.
+// (iOS only counts touchend/click as a gesture, not touchstart or scroll.)
+startMusic().then(setBtn);
+const EV=['pointerup','click','touchend','keydown'];
+const unlockMusic=e=>{if(e&&e.target===mt)return;if(aud.paused)startMusic();EV.forEach(t=>document.removeEventListener(t,unlockMusic,true))};
+EV.forEach(t=>document.addEventListener(t,unlockMusic,true));
 
 /* countdown */
 const target=new Date('2026-12-20T11:00:00+05:30').getTime();
