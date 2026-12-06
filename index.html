@@ -17,15 +17,15 @@
 <link rel="preload" href="fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* ---------- fonts (all self-hosted) ---------- */
-@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
-@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2');font-weight:600;font-style:italic;font-display:swap}
-@font-face{font-family:'Cinzel';src:url(fonts/cinzel-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Bodoni Moda';src:url(fonts/bodoni-moda-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Pinyon Script';src:url(fonts/pinyon-script-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2'),url(cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2'),url(cormorant-garamond-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2'),url(cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2'),url(cormorant-garamond-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2'),url(cormorant-garamond-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2'),url(cormorant-garamond-latin-600-italic.woff2) format('woff2');font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:'Cinzel';src:url(fonts/cinzel-latin-600-normal.woff2) format('woff2'),url(cinzel-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url(fonts/bodoni-moda-latin-500-normal.woff2) format('woff2'),url(bodoni-moda-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Pinyon Script';src:url(fonts/pinyon-script-latin-400-normal.woff2) format('woff2'),url(pinyon-script-latin-400-normal.woff2) format('woff2');font-display:swap}
 
 /* ---------- tokens ---------- */
 :root{
@@ -248,9 +248,10 @@ function feather(im,f){const W=im.naturalWidth,H=im.naturalHeight,c=document.cre
   edge(0,0,0,H*f);edge(W,0,W-W*f,0);edge(0,H,0,H-H*f);edge(0,0,W*f,0);g.drawImage(m,0,0);return c}
 const CRIT=3;let crit=0;
 function got(k){n++;if(k<CRIT){crit++;lb.style.width=Math.round(crit/CRIT*110)+'px';if(crit===CRIT)ready()}}
-IMG.forEach((s,k)=>{const im=new Image();im.onload=()=>{FE[k]=k>1?feather(im,.05):im;got(k)};im.onerror=()=>got(k);im.src=s});
+IMG.forEach((s,k)=>{const im=new Image();im.onload=()=>{FE[k]=k>1?feather(im,.05):im;if(k===0)DSF=feather(im,.14);got(k)};im.onerror=()=>got(k);im.src=s});
 {const im=new Image();im.onload=()=>{D3L=feather(im,.05);got(9)};im.onerror=()=>got(9);im.src=V+'/D3L.jpg'}
-{const im=new Image();im.onload=()=>{blurBg=im;got(9)};im.onerror=()=>got(9);im.src=V+'/DSB.jpg'}
+let WIDE=null,DSF=null;const WR=[757.13,872.19,5730.6,.63];
+{const im=new Image();im.onload=()=>{WIDE=im};im.src=V+'/WIDE.jpg'}   // AI-extended scenery for wide screens
 const t0=performance.now();let introT=-1;
 let isReady=false,opened=false;
 const loader=document.getElementById('loader'),openBtn=document.getElementById('open');
@@ -321,29 +322,21 @@ function pages(p){PG.forEach(g=>{const on=p>g.a-.004&&p<g.b;g.el.classList.toggl
   g.w.forEach((s,i)=>{const o=Math.min(ss((p-g.a-i/g.w.length*.03)/.012),ss((g.b-p)/.01));
     s.style.opacity=o;s.style.transform=`translateY(${(1-eo(o))*12}px)`;const pe=s.parentElement;if(pe&&pe.classList.contains('scr')){const c=(1-eo(o))*100;s.style.clipPath=c>.1?`inset(-20% ${c}% -20% -10%)`:'none'}s.style.filter=o<.995?`blur(${(1-o)*4}px)`:'none'})})}
 
-/* wide screens: fill the sides with a soft, slightly dimmed enlargement of the centre picture */
-const ext=document.createElement('canvas'),ex=ext.getContext('2d');
-function extendSides(colW){const W=zc.width,H=zc.height;if(colW>=W-2)return;
-  const c0=Math.max(0,(W-colW)/2);ext.width=36;ext.height=Math.max(8,Math.round(36*H/colW));
-  ex.imageSmoothingQuality='high';ex.drawImage(zc,c0,0,Math.min(colW,W),H,0,0,ext.width,ext.height);
-  zx.save();zx.globalCompositeOperation='destination-over';
-  zx.fillStyle='rgba(20,8,0,.22)';zx.fillRect(0,0,W,H);
-  const dh=W*H/colW;zx.imageSmoothingEnabled=true;zx.imageSmoothingQuality='high';zx.drawImage(ext,0,(H-dh)/2,W,dh);
-  zx.fillStyle='#f3dcae';zx.fillRect(0,0,W,H);zx.restore()}
-
 /* frame */
 const DOOR=[AXIS,1752,170],BRL=document.querySelector('.br.l'),BRR=document.querySelector('.br.r');
 function frame(p,dt,t){
   const e=Math.min(R.length-1,p/ZE*(R.length-1)),[vx,vy,vw,va]=cam(e);
     // portrait framing everywhere: on a wide screen the temple keeps its phone size and the sides are extended from the picture itself
   const land=zc.width>zc.height*.8,s=land?zc.height/(vw*va):Math.max(zc.width/vw,zc.height/(vw*va));
-  if(land)zx.clearRect(0,0,zc.width,zc.height);else{zx.fillStyle='#f3dcae';zx.fillRect(0,0,zc.width,zc.height)}
-  for(let k=0;k<IMG.length;k++){const src=FE[k];if(!src)continue;const [rx,ry,rw,ra]=R[k],rh=rw*ra;
+  zx.fillStyle='#f3dcae';zx.fillRect(0,0,zc.width,zc.height);
+  // wide screens: the AI-extended scenery sits in the same world as the temple, so it zooms with it and is covered by the deeper levels
+  const wideA=land&&WIDE?1:0;
+  if(wideA){const [rx,ry,rw,ra]=WR,rh=rw*ra;zx.drawImage(WIDE,(rx-rw/2-vx)*s+zc.width/2,(ry-rh/2-vy)*s+zc.height/2,rw*s,rh*s)}
+  for(let k=0;k<IMG.length;k++){const src=(k===0&&wideA>0&&DSF)?DSF:FE[k];if(!src)continue;const [rx,ry,rw,ra]=R[k],rh=rw*ra;
     const x=(rx-rw/2-vx)*s+zc.width/2,y=(ry-rh/2-vy)*s+zc.height/2,w=rw*s,h=rh*s;
     if(x>zc.width||y>zc.height||x+w<0||y+h<0||w>zc.width*60)continue;zx.drawImage(src,x,y,w,h);
     if(k===4&&D3L){const al=ss((e-4)/.75);if(al>0){zx.globalAlpha=al;zx.drawImage(D3L,x,y,w,h);zx.globalAlpha=1}}}
   if(e<3.2)birds(vx,vy,s,dt,t);
-  if(land)extendSides(vw*s);
   const ds=s/RATIO;
   // names in the doorway: a soft wipe (mask), never a hard-edged box
   {const dw=DOOR[2],dh=dw*1.706,dx=(DOOR[0]-dw/2-vx)*ds+CW/2,dy=(DOOR[1]-dh/2-vy)*ds+CH/2;
