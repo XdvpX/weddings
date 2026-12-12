@@ -441,9 +441,10 @@ const music=(()=>{
   tick()})();
 
 /* ---- RSVP: validation, clear feedback, one submission at a time ----
-   Posts to the same destination as before (form-encoded POST to "/", Netlify Forms format).
-   Set RSVP_ENDPOINT to a real collector (e.g. a Vercel function, Formspree or a Google Apps Script URL) to store replies. */
-(()=>{const RSVP_ENDPOINT='/';
+   Replies go to the RSVP Google Sheet through its Apps Script web app (tools/rsvp-apps-script.gs).
+   RSVP_ENDPOINT is that web app's /exec URL. The script answers cross-origin, so the POST is sent
+   no-cors: a network failure still shows the retry message, a delivered reply shows thanks. */
+(()=>{const RSVP_ENDPOINT='';   // TODO: paste the Apps Script web app URL (ends in /exec)
   const f=document.getElementById('rf'),msg=document.getElementById('rmsg'),btn=f.querySelector('button[type=submit]'),thanks=document.getElementById('thanks');
   const nameI=f.elements.name,phoneI=f.elements.phone,guests=f.elements.guests;
   let sending=false;
@@ -461,8 +462,8 @@ const music=(()=>{
     if(!phoneOk(phoneI.value)){mark(phoneI,true);say('Please enter a valid mobile / WhatsApp number.',true);phoneI.focus();return}
     nameI.value=name;phoneI.value=cleanPhone(phoneI.value);
     sending=true;btn.disabled=true;btn.querySelector('.lk').textContent='sending…';say('');
-    try{const r=await fetch(RSVP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
-      if(!r.ok)throw new Error('HTTP '+r.status);
+    try{if(!RSVP_ENDPOINT)throw new Error('no endpoint');
+      await fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
       try{localStorage.setItem('rsvp-sent','1')}catch(e){}
       f.hidden=true;thanks.hidden=false}
     catch(err){say('Sorry, we couldn’t send your reply. Please check your connection and try again.',true);
