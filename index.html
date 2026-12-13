@@ -221,15 +221,13 @@ body.ready #music{opacity:1}
         <div class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
         <label class="sr" for="r-name">Your name</label>
         <input id="r-name" name="name" placeholder="your name *" required autocomplete="name" maxlength="80" aria-required="true">
-        <label class="sr" for="r-phone">Mobile or WhatsApp number</label>
-        <input id="r-phone" name="phone" type="tel" inputmode="tel" placeholder="mobile / whatsapp *" required autocomplete="tel" maxlength="20" aria-required="true">
         <fieldset class="ch"><legend class="sr">Will you attend?</legend><label><input type="radio" name="attendance" value="accepts" checked>joyfully accept</label><label><input type="radio" name="attendance" value="declines">regretfully decline</label></fieldset>
         <label class="sr" for="r-guests">Number of guests</label>
         <select id="r-guests" name="guests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option></select>
         <button type="submit"><span class="lk">send with love</span></button>
         <p id="rmsg" role="status" aria-live="polite"></p>
       </form>
-      <div id="thanks" role="status" hidden>Thank you. We can’t wait to celebrate with you.</div>
+      <div id="thanks" role="status" hidden>Thank you. Just tap send in WhatsApp, and we can’t wait to celebrate with you. <a id="wa-again" class="lk" href="#" target="_blank" rel="noopener" hidden>open WhatsApp again</a></div>
     </div>
   </div>
 
@@ -440,34 +438,24 @@ const music=(()=>{
     setTimeout(tick,1000-(Date.now()%1000)+5)}
   tick()})();
 
-/* ---- RSVP: validation, clear feedback, one submission at a time ----
-   Replies go to the RSVP Google Sheet through its Apps Script web app (tools/rsvp-apps-script.gs).
-   RSVP_ENDPOINT is that web app's /exec URL. The script answers cross-origin, so the POST is sent
-   no-cors: a network failure still shows the retry message, a delivered reply shows thanks. */
-(()=>{const RSVP_ENDPOINT='';   // TODO: paste the Apps Script web app URL (ends in /exec)
-  const f=document.getElementById('rf'),msg=document.getElementById('rmsg'),btn=f.querySelector('button[type=submit]'),thanks=document.getElementById('thanks');
-  const nameI=f.elements.name,phoneI=f.elements.phone,guests=f.elements.guests;
-  let sending=false;
-  try{if(localStorage.getItem('rsvp-sent')==='1'){f.hidden=true;thanks.hidden=false}}catch(e){}
+/* ---- RSVP over WhatsApp: the reply opens as a ready-to-send message to the family's number ---- */
+(()=>{const RSVP_WHATSAPP='';   // TODO: the family's WhatsApp number, country code first, digits only (e.g. 9198xxxxxxxx)
+  const f=document.getElementById('rf'),msg=document.getElementById('rmsg'),thanks=document.getElementById('thanks'),again=document.getElementById('wa-again');
+  const nameI=f.elements.name,guests=f.elements.guests;
   const say=(t,bad)=>{msg.textContent=t;msg.classList.toggle('bad',!!bad)};
-  const mark=(i,bad)=>{i.setAttribute('aria-invalid',bad?'true':'false')};
-  function cleanPhone(v){return v.replace(/[\s\-().]/g,'')}
-  function phoneOk(v){const p=cleanPhone(v);if(/^\+\d{8,15}$/.test(p))return true;if(/^0?[6-9]\d{9}$/.test(p))return true;return /^\d{10,15}$/.test(p)}
-  [nameI,phoneI].forEach(i=>i.addEventListener('input',()=>{mark(i,false);if(msg.classList.contains('bad'))say('')}));
+  nameI.addEventListener('input',()=>{nameI.setAttribute('aria-invalid','false');if(msg.classList.contains('bad'))say('')});
   f.querySelectorAll('input[name=attendance]').forEach(r=>r.addEventListener('change',()=>{const no=f.elements.attendance.value==='declines';guests.disabled=no;guests.classList.toggle('off',no)}));
-  f.addEventListener('submit',async ev=>{ev.preventDefault();if(sending)return;
-    if(f.elements['bot-field'].value){f.hidden=true;thanks.hidden=false;return}       // bots get a quiet "thanks"
-    const name=nameI.value.trim();
-    if(name.length<2){mark(nameI,true);say('Please enter your name.',true);nameI.focus();return}
-    if(!phoneOk(phoneI.value)){mark(phoneI,true);say('Please enter a valid mobile / WhatsApp number.',true);phoneI.focus();return}
-    nameI.value=name;phoneI.value=cleanPhone(phoneI.value);
-    sending=true;btn.disabled=true;btn.querySelector('.lk').textContent='sending…';say('');
-    try{if(!RSVP_ENDPOINT)throw new Error('no endpoint');
-      await fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
-      try{localStorage.setItem('rsvp-sent','1')}catch(e){}
-      f.hidden=true;thanks.hidden=false}
-    catch(err){say('Sorry, we couldn’t send your reply. Please check your connection and try again.',true);
-      sending=false;btn.disabled=false;btn.querySelector('.lk').textContent='send with love'}})})();
+  f.addEventListener('submit',ev=>{ev.preventDefault();
+    if(f.elements['bot-field'].value){f.hidden=true;thanks.hidden=false;return}
+    const name=nameI.value.trim().replace(/\s+/g,' ');
+    if(name.length<2){nameI.setAttribute('aria-invalid','true');say('Please enter your name.',true);nameI.focus();return}
+    if(!RSVP_WHATSAPP){say('Sorry, replies aren’t open yet. Please try again later.',true);return}
+    const yes=f.elements.attendance.value!=='declines';
+    const text=['RSVP · Manisha & Mallinath’s engagement','Sunday, 20 December 2026 · 11:00 AM · Ibha Grove','',
+      'Name: '+name, yes?'Joyfully accept':'Regretfully decline'].concat(yes?['Guests: '+parseInt(guests.value,10)]:[]).join('\n');
+    const url='https://wa.me/'+RSVP_WHATSAPP+'?text='+encodeURIComponent(text);
+    const w=window.open(url,'_blank');if(!w)location.href=url;else try{w.opener=null}catch(e){}
+    again.href=url;again.hidden=false;f.hidden=true;thanks.hidden=false})})();
 </script>
 </body>
 </html>
